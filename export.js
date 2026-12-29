@@ -15,7 +15,12 @@ class Zip {
   async write(buf) {
     if (this.out.destroyed) throw new Error('téléchargement interrompu');
     this.offset += buf.length;
-    if (!this.out.write(buf)) await Promise.race([once(this.out, 'drain'), once(this.out, 'close')]);
+    if (this.out.write(buf)) return;
+    // Le premier événement gagne ; l'abandon retire les écouteurs de l'autre.
+    const waiting = new AbortController(), { signal } = waiting;
+    try {
+      await Promise.race([once(this.out, 'drain', { signal }), once(this.out, 'close', { signal })]);
+    } finally { waiting.abort(); }
   }
   async add(dir, base, ext, data) {
     let name = `${dir}${base}${ext}`;

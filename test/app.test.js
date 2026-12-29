@@ -74,6 +74,17 @@ print(json.dumps({n:z.read(n).decode('utf-8','replace') for n in z.namelist()}))
     }
   } finally { mock.lost = false; rmSync(dir, { recursive: true }); }
 });
+test('export volumineux : aucune fuite d\'écouteurs', async () => {
+  const warnings = [], onWarning = w => warnings.push(w.name);
+  process.on('warning', onWarning);
+  mock.many = true;
+  try {
+    const r = await get('/api/export');
+    assert.ok((await r.arrayBuffer()).byteLength > 30e6);
+    await new Promise(setImmediate);
+    assert.deepEqual(warnings, []);
+  } finally { mock.many = false; process.off('warning', onWarning); }
+});
 test('export : une erreur du dossier est signalée avant tout envoi', async () => {
   mock.failPatient = true;
   assert.equal((await get('/api/export')).status, 502);

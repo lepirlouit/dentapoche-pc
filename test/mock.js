@@ -22,7 +22,7 @@ export const mock = http.createServer(async (req, res) => {
       { idPersonne: 5, perType: 0, prenom: 'Parent', nom: 'Test', solde: 0, documents: [], photos: [], galeriePhotos: [] },
       { idPersonne: 6, perType: 1, prenom: 'Enfant', nom: 'Test', solde: 120.5,
         documents: [{ url: '/docs/devis été.docx', date: '2026-03-02', libelle: 'Devis', convertPdf: true }, { url: '/docs/b.pdf', date: '2026-03-02', libelle: 'Devis' }, { url: '/docs/c.pdf', date: '2026-03-03', libelle: '../../évil/x' }],
-        photos: [{ photo: '/p/a.png', date: '2026-01-01', libelle: 'Début' }], galeriePhotos: mock.lost ? [{ photo: '/p/perdue.jpg', date: '2026-01-02', libelle: 'Perdue' }] : [] }] });
+        photos: [{ photo: '/p/a.png', date: '2026-01-01', libelle: 'Début' }], galeriePhotos: mock.many ? Array.from({ length: 30 }, (_, i) => ({ photo: `/p/gros-${i}.jpg`, date: '2026-01-02', libelle: `n${i}` })) : mock.lost ? [{ photo: '/p/perdue.jpg', date: '2026-01-02', libelle: 'Perdue' }] : [] }] });
     case '/API/OrthalisPatGetRendezVous': return page('listRendezVous', body.typeRendezVous === 0
       ? [{ id: 1, idPatient: 6, date: '2026-01-05 10:00', nom: 'Martin', prenom: 'A', description: 'Contrôle', duree: 20, statut: 1 }, { id: 2, idPatient: 6, date: '2026-02-05 10:00', description: '<b>Pose</b>', duree: 30 }]
       : [{ id: 3, idPatient: 6, date: '2099-02-05 14:30', nom: 'Martin', prenom: 'A', description: 'Suivi', duree: 15 }]);
@@ -30,6 +30,7 @@ export const mock = http.createServer(async (req, res) => {
     case '/API/OrthalisPatGetNotifications': return page('listNotification', [{ idPatient: 6, title: 'Rappel', date: '2026-02-01', body: 'Ligne 1<br>Ligne 2<img src=x onerror=alert(1)>' }]);
   }
   if (req.url === '/p/perdue.jpg') return send(404, {});
+  if (req.url.startsWith('/p/gros-')) return res.end(Buffer.alloc(1e6, 1));
   if (req.method === 'GET') { res.writeHead(200, { 'Content-Type': 'text/html' }); return res.end(PNG); }
   send(404, {});
 });
