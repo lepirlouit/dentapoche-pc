@@ -1,0 +1,9 @@
+{
+  "name": "dentapoche-pc",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Consulter son dossier Dentapoche depuis un PC (local, lecture seule)",
+  "engines": { "node": ">=22.2" },
+  "scripts": { "start": "node server.js", "test": "node --test --test-timeout=10000 test/app.test.js" }
+}

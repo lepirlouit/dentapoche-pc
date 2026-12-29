@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Dentapoche PC</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+<form id="login" hidden>
+  <h1>Dentapoche PC</h1>
+  <p>Les mêmes identifiants que dans l'app mobile.</p>
+  <label>Code du cabinet<input name="code" required autocomplete="off"></label>
+  <label>Identifiant<input name="username" required autocomplete="username"></label>
+  <label>Mot de passe<input name="password" type="password" required autocomplete="current-password"></label>
+  <button>Se connecter</button>
+  <p class="error" role="alert"></p>
+</form>
+<div id="main" hidden>
+  <header><strong id="practice"></strong><select id="patient" aria-label="Patient"></select><span id="export-status" role="status"></span><button id="export">Tout télécharger</button><button id="logout">Déconnexion</button></header>
+  <nav id="tabs"></nav>
+  <main id="content" aria-live="polite"></main>
+</div>
+</body>
+</html>

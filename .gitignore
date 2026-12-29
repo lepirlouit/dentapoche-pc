@@ -1,0 +1,15 @@
+node_modules/
+*.log
+.env*
+
+# Données médicales exportées et APK : ne jamais versionner
+*.zip
+*.csv
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.apk
+
+# Clé de l'app mobile (propriété de l'éditeur)
+cle-app.json
